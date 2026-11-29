@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>FIDEL Barbershop | Махачкала</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Oswald:wght@500;600;700&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f5f2;
+  --bg2: #ffffff;
+  --ink: #203d83;
+  --muted: #64708a;
+  --blue: #203d83;
+  --red: #e51d2a;
+  --white: #ffffff;
+  --card: #ffffff;
+  --line: rgba(32,61,131,.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  color: var(--ink);
+  background: #e9e9e9;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top) + 4vh) 22px calc(env(safe-area-inset-bottom) + 24px);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 0%, #ffffff 0%, #f5f5f2 75%);
+}
+
+@media (min-width: 520px) {
+  .container {
+    margin: 24px auto;
+    min-height: calc(100vh - 48px);
+    border: 1px solid #d5d9e3;
+    border-radius: 20px;
+    box-shadow: 0 12px 45px rgba(20,35,70,.12);
+  }
+}
+
+/* Декоративные элементы */
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(90deg, var(--blue) 0 55%, var(--red) 55% 100%);
+}
+
+.sun {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 430px;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 35%,
+    rgba(32,61,131,.055) 0 5deg,
+    transparent 5deg 10deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 0, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 35%, #000 0, transparent 70%);
+}
+
+.palm {
+  position: absolute;
+  z-index: 0;
+  width: var(--w);
+  opacity: .13;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.p1 {
+  --w: min(78vw,340px);
+  right: calc(20px - .775*var(--w));
+  top: calc(20px - .6*var(--w));
+  transform: rotate(180deg);
+  transform-origin: 22.5% 72.7%;
+  filter: hue-rotate(160deg) saturate(.8);
+}
+
+.p2 {
+  --w: min(72vw,320px);
+  left: calc(20px - .225*var(--w));
+  bottom: calc(20px - .225*var(--w));
+  filter: hue-rotate(160deg) saturate(.8);
+}
+
+/* Логотип */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  margin: 0 -22px;
+  height: clamp(130px, 38vw, 170px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mark {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.mark .name {
+  font-family: "Oswald", Arial, sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 12vw, 56px);
+  letter-spacing: .16em;
+  padding-left: .16em;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.mark .sub {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .42em;
+  padding-left: .42em;
+  color: var(--blue);
+}
+
+.sub i {
+  color: var(--red);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* Ножницы */
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.rail-l { left: 0; }
+.rail-r { right: 0; }
+
+.scissor {
+  width: clamp(110px, 32vw, 160px);
+  transform: translateX(-130%);
+}
+
+.rail-r .scissor {
+  transform: translateX(130%);
+}
+
+.scissor svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rail-r .scissor svg {
+  transform: scaleX(-1);
+}
+
+.bA, .bB {
+  transform-origin: 170px 80px;
+}
+
+.ready .rail-l .scissor {
+  animation: inL 5.4s cubic-bezier(.22,.7,.2,1) .35s both;
+}
+
+.ready .rail-r .scissor {
+  animation: inR 5.4s cubic-bezier(.22,.7,.2,1) .35s both;
+}
+
+.ready .bA {
+  animation: openA 5.4s cubic-bezier(.45,0,.25,1) .35s both;
+}
+
+.ready .bB {
+  animation: openB 5.4s cubic-bezier(.45,0,.25,1) .35s both;
+}
+
+@keyframes inL {
+  0% { transform: translateX(-130%); }
+  34%,100% { transform: translateX(-16%); }
+}
+
+@keyframes inR {
+  0% { transform: translateX(130%); }
+  34%,100% { transform: translateX(16%); }
+}
+
+@keyframes openA {
+  0%,34% { transform: rotate(11deg); }
+  50% { transform: rotate(11deg); }
+  60%,64% { transform: rotate(1.2deg); }
+  90%,100% { transform: rotate(25deg); }
+}
+
+@keyframes openB {
+  0%,34% { transform: rotate(-11deg); }
+  50% { transform: rotate(-11deg); }
+  60%,64% { transform: rotate(-1.2deg); }
+  90%,100% { transform: rotate(-25deg); }
+}
+
+/* Приветствие */
+
+.welcome {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin: 2vh 0 4vh;
+}
+
+h1 {
+  font-size: clamp(30px, 9vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  color: var(--blue);
+}
+
+.subtitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Кнопки */
+
+.buttons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 70px;
+  padding: 12px 20px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 12px;
+  color: var(--blue);
+  text-decoration: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(32,61,131,.06);
+  transition: .2s ease;
+}
+
+.button:active {
+  background: #edf0f8;
+  transform: scale(.98);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--blue);
+  display: grid;
+  place-items: center;
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon b {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -.02em;
+}
+
+/* Подвал */
+
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 30px;
+  text-align: center;
+  font-family: "Marck Script", cursive;
+  font-size: 30px;
+  color: var(--blue);
+}
+
+.footer::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 100%);
+}
+
+.footer small {
+  display: block;
+  margin-top: 12px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+/* Анимация появления */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(.97);
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+  transition-delay: calc(var(--i) * .2s + .1s);
+}
+
+.ready .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.ready .button.done {
+  transition: background .2s, transform .15s;
+  transition-delay: 0s;
+}
+
+.ready .button.done:active {
+  transform: scale(.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; }
+}
+
+/* Окно Wi-Fi */
+
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(10,20,45,.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+
+.sheet-bg.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 28px 24px calc(env(safe-area-inset-bottom) + 28px);
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  color: var(--blue);
+}
+
+.sheet-bg.open .sheet {
+  transform: none;
+}
+
+.sheet h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.sheet p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.pass {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  padding: 16px;
+  border: 1.5px dashed var(--blue);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.sheet .button {
+  justify-content: center;
+  min-height: 58px;
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  border-radius: 12px;
+}
+
+@media (max-height: 700px) {
+  .container { padding-top: 16px; }
+  .welcome { margin: 0 0 18px; }
+  .button { min-height: 62px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="sun"></div>
+
+  <svg class="palm p1" viewBox="-90 -240 400 330" aria-hidden="true">
+    <g fill="#203d83">
+      <path d="M0 0Q47 -15 94 0Q47 15 0 0Z" transform="rotate(-57)"/>
+      <path d="M0 0Q47 -15 94 0Q47 15 0 0Z" transform="rotate(47)"/>
+      <path d="M0 0Q45 -14 90 0Q45 14 0 0Z" transform="translate(16 -2) rotate(-61)"/>
+      <path d="M0 0Q45 -14 90 0Q45 14 0 0Z" transform="translate(16 -2) rotate(43)"/>
+      <path d="M0 0Q43 -14 87 0Q43 14 0 0Z" transform="translate(31 -5) rotate(-65)"/>
+      <path d="M0 0Q43 -14 87 0Q43 14 0 0Z" transform="translate(31 -5) rotate(39)"/>
+      <path d="M0 0Q41 -13 83 0Q41 13 0 0Z" transform="translate(47 -9) rotate(-69)"/>
+      <path d="M0 0Q41 -13 83 0Q41 13 0 0Z" transform="translate(47 -9) rotate(35)"/>
+      <path d="M0 0Q40 -13 79 0Q40 13 0 0Z" transform="translate(63 -15) rotate(-73)"/>
+      <path d="M0 0Q40 -13 79 0Q40 13 0 0Z" transform="translate(63 -15) rotate(31)"/>
+      <path d="M0 0Q38 -12 76 0Q38 12 0 0Z" transform="translate(79 -21) rotate(-76)"/>
+      <path d="M0 0Q38 -12 76 0Q38 12 0 0Z" transform="translate(79 -21) rotate(28)"/>
+      <path d="M0 0Q36 -12 72 0Q36 12 0 0Z" transform="translate(94 -29) rotate(-79)"/>
+      <path d="M0 0Q36 -12 72 0Q36 12 0 0Z" transform="translate(94 -29) rotate(25)"/>
+      <path d="M0 0Q34 -11 68 0Q34 11 0 0Z" transform="translate(110 -38) rotate(-83)"/>
+      <path d="M0 0Q34 -11 68 0Q34 11 0 0Z" transform="translate(110 -38) rotate(21)"/>
+      <path d="M0 0Q32 -10 65 0Q32 10 0 0Z" transform="translate(126 -47) rotate(-86)"/>
+      <path d="M0 0Q32 -10 65 0Q32 10 0 0Z" transform="translate(126 -47) rotate(18)"/>
+    </g>
+    <path d="M0 0Q110 -10 220 -130" fill="none" stroke="#203d83" stroke-width="5"/>
+  </svg>
+
+  <svg class="palm p2" viewBox="-90 -240 400 330" aria-hidden="true">
+    <g fill="#203d83">
+      <path d="M0 0Q47 -15 94 0Q47 15 0 0Z" transform="rotate(-57)"/>
+      <path d="M0 0Q47 -15 94 0Q47 15 0 0Z" transform="rotate(47)"/>
+      <path d="M0 0Q45 -14 90 0Q45 14 0 0Z" transform="translate(16 -2) rotate(-61)"/>
+      <path d="M0 0Q45 -14 90 0Q45 14 0 0Z" transform="translate(16 -2) rotate(43)"/>
+      <path d="M0 0Q43 -14 87 0Q43 14 0 0Z" transform="translate(31 -5) rotate(-65)"/>
+      <path d="M0 0Q43 -14 87 0Q43 14 0 0Z" transform="translate(31 -5) rotate(39)"/>
+      <path d="M0 0Q41 -13 83 0Q41 13 0 0Z" transform="translate(47 -9) rotate(-69)"/>
+      <path d="M0 0Q41 -13 83 0Q41 13 0 0Z" transform="translate(47 -9) rotate(35)"/>
+      <path d="M0 0Q40 -13 79 0Q40 13 0 0Z" transform="translate(63 -15) rotate(-73)"/>
+      <path d="M0 0Q40 -13 79 0Q40 13 0 0Z" transform="translate(63 -15) rotate(31)"/>
+      <path d="M0 0Q38 -12 76 0Q38 12 0 0Z" transform="translate(79 -21) rotate(-76)"/>
+      <path d="M0 0Q38 -12 76 0Q38 12 0 0Z" transform="translate(79 -21) rotate(28)"/>
+      <path d="M0 0Q36 -12 72 0Q36 12 0 0Z" transform="translate(94 -29) rotate(-79)"/>
+      <path d="M0 0Q36 -12 72 0Q36 12 0 0Z" transform="translate(94 -29) rotate(25)"/>
+      <path d="M0 0Q34 -11 68 0Q34 11 0 0Z" transform="translate(110 -38) rotate(-83)"/>
+      <path d="M0 0Q34 -11 68 0Q34 11 0 0Z" transform="translate(110 -38) rotate(21)"/>
+      <path d="M0 0Q32 -10 65 0Q32 10 0 0Z" transform="translate(126 -47) rotate(-86)"/>
+      <path d="M0 0Q32 -10 65 0Q32 10 0 0Z" transform="translate(126 -47) rotate(18)"/>
+    </g>
+    <path d="M0 0Q110 -10 220 -130" fill="none" stroke="#203d83" stroke-width="5"/>
+  </svg>
+
+  <div class="stage">
+    <div class="rail rail-l">
+      <div class="scissor">
+        <svg viewBox="0 0 300 160" aria-hidden="true">
+          <g class="bA">
+            <path d="M165 71 L298 80 L165 89 Z" fill="#203d83"/>
+            <rect x="100" y="76" width="66" height="8" rx="3" fill="#203d83"/>
+            <circle cx="76" cy="80" r="26" fill="none" stroke="#e51d2a" stroke-width="7"/>
+          </g>
+          <g class="bB">
+            <path d="M165 71 L298 80 L165 89 Z" fill="#64708a"/>
+            <rect x="100" y="76" width="66" height="8" rx="3" fill="#64708a"/>
+            <circle cx="76" cy="80" r="26" fill="none" stroke="#203d83" stroke-width="7"/>
+          </g>
+          <circle cx="170" cy="80" r="6.5" fill="#e51d2a"/>
+          <circle cx="170" cy="80" r="2.2" fill="#ffffff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="rail rail-r">
+      <div class="scissor">
+        <svg viewBox="0 0 300 160" aria-hidden="true">
+          <g class="bA">
+            <path d="M165 71 L298 80 L165 89 Z" fill="#203d83"/>
+            <rect x="100" y="76" width="66" height="8" rx="3" fill="#203d83"/>
+            <circle cx="76" cy="80" r="26" fill="none" stroke="#e51d2a" stroke-width="7"/>
+          </g>
+          <g class="bB">
+            <path d="M165 71 L298 80 L165 89 Z" fill="#64708a"/>
+            <rect x="100" y="76" width="66" height="8" rx="3" fill="#64708a"/>
+            <circle cx="76" cy="80" r="26" fill="none" stroke="#203d83" stroke-width="7"/>
+          </g>
+          <circle cx="170" cy="80" r="6.5" fill="#e51d2a"/>
+          <circle cx="170" cy="80" r="2.2" fill="#ffffff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="mark reveal" style="--i:0">
+      <div class="name">FIDEL</div>
+      <div class="sub"><i>★</i> BARBERSHOP <i>★</i></div>
+    </div>
+  </div>
+
+  <header class="welcome reveal" style="--i:1">
+    <h1>Добро пожаловать!</h1>
+    <p class="subtitle">Выберите, что вас интересует:</p>
+  </header>
+
+  <nav class="buttons">
+
+    <button class="button reveal" style="--i:5" type="button" id="wifiBtn">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/>
+          <circle cx="12" cy="19.4" r=".6"/>
+        </svg>
+      </span>
+      Подключиться к Wi-Fi
+    </button>
+
+    <a class="button reveal" style="--i:6"
+       href="https://2gis.ru/makhachkala/geo/70000001044996246"
+       target="_blank" rel="noopener">
+      <span class="icon"><b>2ГИС</b></span>
+      Отзыв в 2ГИС
+    </a>
+
+    <a class="button reveal" style="--i:7"
+       href="https://yandex.ru/maps/org/fidel/39355835189/reviews/?add-review=true&amp;indoorLevel=1&amp;ll=47.494648%2C42.972223&amp;z=17"
+       target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8L12 3.5z"/>
+        </svg>
+      </span>
+      Отзыв в Яндекс Картах
+    </a>
+
+    <a class="button reveal" style="--i:8"
+       href="https://www.instagram.com/fidel_mhk?bqrl=MTRibzBndGtqeG9jaQ=="
+       target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17" cy="7" r=".6"/>
+        </svg>
+      </span>
+      Наш Instagram
+    </a>
+
+  </nav>
+
+  <footer class="footer reveal" style="--i:10">
+    Спасибо!
+    <small>© 2026 FIDEL Barbershop</small>
+  </footer>
+
+</div>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" role="dialog" aria-label="Wi-Fi">
+    <h2>Wi-Fi</h2>
+    <p>Пароль от сети</p>
+    <div class="pass" id="pass">Fidel2026</div>
+    <button class="button" type="button" id="copyBtn">
+      Скопировать пароль
+    </button>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load', () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.body.classList.add('ready');
+
+    setTimeout(() => {
+      document.querySelectorAll('.button.reveal').forEach(b => b.classList.add('done'));
+    }, 3200);
+  }));
+});
+
+const bg = document.getElementById('sheetBg');
+const copyBtn = document.getElementById('copyBtn');
+
+document.getElementById('wifiBtn').addEventListener('click', () => {
+  bg.classList.add('open');
+});
+
+bg.addEventListener('click', e => {
+  if (e.target === bg) bg.classList.remove('open');
+});
+
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(
+      document.getElementById('pass').textContent
+    );
+  } catch (e) {}
+
+  copyBtn.textContent = 'Скопировано ✓';
+
+  setTimeout(() => {
+    copyBtn.textContent = 'Скопировать пароль';
+    bg.classList.remove('open');
+  }, 1100);
+});
+</script>
+
+</body>
+</html>
